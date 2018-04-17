@@ -1,4 +1,8 @@
-This outlines the theory behind how the code works and what OpenCV functions are used.
-# Heading 1
-## Heading 2
-### Heading 3
+This outlines the theory behind how the code works and what OpenCV functions are used. It is most intuitive to split up the algorithm into 2 sections:
+
+* Operator Hand Position Estimation
+* Commanding Robot Hand Positions
+
+# Operator Hand Position Estimation
+
+# Commanding Robot Hand Positions
