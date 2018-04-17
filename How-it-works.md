@@ -1,0 +1,1 @@
+This outlines the theory behind how the code works and what OpenCV functions are used.
