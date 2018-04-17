@@ -7,7 +7,11 @@ This outlines the theory behind how the code works and what OpenCV functions are
 
 ## Sphere Tracking
 
+
+
 ## Y and Z Position Estimation (side to side, up and down)
+
+![](https://photos.google.com/photo/AF1QipMWTBxF7iSgLJVZ3Zr2-n9dMITB7sOmRRI2ZKih)
 
 ## X Position Estimation (depth)
 
