@@ -60,10 +60,19 @@ To estimate the change in depth, we use the change in pixel area. The theoretica
 
 ![](https://github.com/phyatt16/baxter_sphere_teleop/blob/master/images/similar_pyramids.png)
 
-Below is a derivation for finding a change in depth given areas:
+Below is a derivation for finding a change in depth given a change in areas:
 
 ![](https://github.com/phyatt16/baxter_sphere_teleop/blob/master/images/depth_from_area.png)
 
+So, given initial areas from the first frame, we can find the depth (X) in meters using the equation:
+
+`x = K*(1.0/sqrt(initial_area) - 1.0/sqrt(area))`
+
+Where K is a gain that I found empirically, but theoretically should be:
+
+`K = f*sqrt(A)`
+
+Where f is the focal length in meters and A is the actual profile area of the sphere in meters.
 
 # Commanding Robot Hand Positions
 
