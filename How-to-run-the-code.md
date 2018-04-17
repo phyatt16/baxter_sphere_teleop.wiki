@@ -1,3 +1,4 @@
+# Code Overview
 The code needed to run the sphere teleoperation demo consists of 2 files:
 
 * robot2ik.py
@@ -12,7 +13,7 @@ This file has a ROS subscribers for each hand position. Once the subscriber rece
 
 This file uses the theory outlined on the "How it Works" page in order to calculate 3D hand positions given a feed from a camera. After these 3D hand positions are obtained, they are published via ROS to be used by the inverse kinematics node.
 
-**Procedure for Running the Demo**
+# Procedure for Running the Demo
 Obviously, in order to run the demo you will need a Baxter robot, a camera, and 2 spheres. If the colors of the spheres are different, you will have to change the HSV values used in SphereTracker.py to match the colors of the new spheres.
 
 1. Startup Baxter
