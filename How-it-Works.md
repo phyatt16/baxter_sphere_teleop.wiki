@@ -30,13 +30,15 @@ Because we are tracking 2 separate spheres, we create 2 camshift trackers (one f
 ## Y and Z Position Estimation (side to side, up and down)
 We assume that the operator starts with their hands out at their sides. This is necessary so we can calculate the "wingspan" of the operator and also establish where their coordinate frame is. Since we are going to scale the operator's wingspan to the robot's, we don't need to know the operator's wingspan in meters. We simply find the scale factor that converts from the operator's wingspan in pixels to the robot's wingspan in meters:
 
-wingspan_pixels = right_tracked_point[0] - left_tracked_point[0]
-xy_scale_factor = 2.0 / wingspan_pixels
+`wingspan_pixels = right_tracked_point[0] - left_tracked_point[0]`
+
+`xy_scale_factor = 2.0 / wingspan_pixels`
 
 Given the pixel positions of the 2 spheres, we can establish the pixel position of the center of the person like this:
 
-height_pixels = 0.5*(right_tracked_point[1] + left_tracked_point[1])
-midpoint = [left_tracked_point[0] + self.wingspan_pixels / 2.0, self.height_pixels]
+`height_pixels = 0.5*(right_tracked_point[1] + left_tracked_point[1])`
+
+`midpoint = [left_tracked_point[0] + self.wingspan_pixels / 2.0, self.height_pixels]`
 
 We establish the coordinate frame of the person to be the same as the robot's (Y to their left, Z up, X out the belly). The midpoint has been visualized as a white box, and the coordinate frame has been visualized in the image below:
 
@@ -46,13 +48,22 @@ We establish the coordinate frame of the person to be the same as the robot's (Y
 
 Using this xy_scale_factor and midpoint information we can convert u,v pixel positions to Y,Z positions using the following relationship:
 
-Y = xy_scale_factor * (right_tracked_point[0] - midpoint[0])
-Z = -xy_scale_factor * (right_tracked_point[1] - midpoint[1])
+`Y = xy_scale_factor * (right_tracked_point[0] - midpoint[0])`
+
+`Z = -xy_scale_factor * (right_tracked_point[1] - midpoint[1])`
 
 
  
 
 ## X Position Estimation (depth)
+To estimate the change in depth, we use the change in pixel area. The theoretical underpinning for this comes from similar pyramids, as well as the pinhole camera model. Below is a derivation of the law of similar pyramids which relates areas of different cross sections of pyramids.
+
+![](https://github.com/phyatt16/baxter_sphere_teleop/blob/master/images/similar_pyramids.png)
+
+Below is a derivation for finding a change in depth given areas:
+
+![](https://github.com/phyatt16/baxter_sphere_teleop/blob/master/images/depth_from_area.png)
+
 
 # Commanding Robot Hand Positions
 
