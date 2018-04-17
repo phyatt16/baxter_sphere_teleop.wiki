@@ -6,7 +6,12 @@ This outlines the theory behind how the code works and what OpenCV functions are
 # Operator Hand Position Estimation
 
 ## Sphere Tracking
+The approach used for ball tracking entails thresholding the HSV image to create a black and white image that is black everywhere except where the bright colored sphere is. I assume beforehand that I know which color will be in which hand (blue in left, red in right).
 
+### HSV Thresholding
+Since I know beforehand which colors I am looking for, I create 2 separate images: one that is looking for the blue ball and one that is looking for the red ball. A very good tutorial on HSV image thresholding can be found [here](http://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_imgproc/py_colorspaces/py_colorspaces.html).
+
+### Camshift
 
 
 ## Y and Z Position Estimation (side to side, up and down)
