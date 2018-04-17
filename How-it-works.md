@@ -5,4 +5,12 @@ This outlines the theory behind how the code works and what OpenCV functions are
 
 # Operator Hand Position Estimation
 
+## Sphere Tracking
+
+## Y and Z Position Estimation (side to side, up and down)
+
+## X Position Estimation (depth)
+
 # Commanding Robot Hand Positions
+
+## Local Inverse Kinematics
