@@ -77,3 +77,6 @@ Where f is the focal length in meters and A is the actual profile area of the sp
 # Commanding Robot Hand Positions
 
 ## Local Inverse Kinematics
+Once desired XYZ positions for the robot hands are specified, it is necessary to find appropriate joint level commands to get the robot's hands to those positions. For safety, I chose to send joint position goals to the robot (instead of velocities or torques). Rather than use an inverse kinematics solver to find joint positions, I chose to use a local inverse kinematics algorithm. The local inverse kinematics algorithms can essentially be thought of as virtually servoing towards the goal for a fixed time, then using the virtual joint angles at the end of the fixed time as the solution to the inverse kinematics algorithm.
+
+One nice quality of this local inverse kinematics approach is that joint angle solutions are likely to be close to initial joint angles. This is important when trying to mimic a human. Also, joint angle solutions can be essentially be weighted toward a specific configuration or away from undesirable configurations. This can be used to force the robot towards more natural looking poses.
