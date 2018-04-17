@@ -28,6 +28,6 @@ After running the baxter.sh shell script again if in a new terminal, run the rob
 
 After running the baxter.sh shell script again in in a new terminal, run the SphereTracker node by simply typing "python SphereTracker.py" in the directory where you have the file. You will have 5 seconds to position yourself in front of the camera before it will begin capturing. After getting in front of the camera, place your arms directly to your sides (making yourself into a "t"). Remain in this position until you see the image of you and the bounding boxes around the spheres. The robot should now be attempting to mimic your position.
 
-** NOTE **
+** **NOTE** **
 You should have the emergency stop ready at all times while running this demo. It is possible for the SphereTracker to lose the track of the sphere. It may command the robot hands to any point, which may damage the robot or nearby equipment. If you ever lose control of the robot - HIT THE EMERGENCY STOP BUTTON.
 
