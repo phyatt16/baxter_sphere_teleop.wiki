@@ -5,9 +5,11 @@ The code needed to run the sphere teleoperation demo consists of 2 files:
 * SphereTracker.py
 
 **robot2ik.py**
+
 This file has a ROS subscribers for each hand position. Once the subscriber receives a hand position, a local inverse kinematics algorithm is used to move the robot's hand towards the goal position. Currently, this has been implemented to move very slowly in order to avoid damage to the robot or surrounding equipment, but could be made to move much faster.
 
 **SphereTracker.py**
+
 This file uses the theory outlined on the "How it Works" page in order to calculate 3D hand positions given a feed from a camera. After these 3D hand positions are obtained, they are published via ROS to be used by the inverse kinematics node.
 
 **Procedure for Running the Demo**
