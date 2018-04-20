@@ -74,6 +74,8 @@ Where K is a gain that I found empirically, but theoretically should be:
 
 Where f is the focal length in meters and A is the actual profile area of the sphere in meters.
 
+This math assumes that the optical axis is going straight through the object whose area we are measuring, which is not always the case, but it gives reasonable results anyways.
+
 # Commanding Robot Hand Positions
 
 ## Local Inverse Kinematics
